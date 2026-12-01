@@ -107,8 +107,8 @@ foreach ($SharedRelativePath in @($SharedRelativePaths | Sort-Object -Unique)) {
   }
 }
 
-if ($Categories.Count -ne 13) {
-  Add-ValidationError "Expected 13 categories in source data, found $($Categories.Count)."
+if ($Categories.Count -ne 14) {
+  Add-ValidationError "Expected 14 categories in source data, found $($Categories.Count)."
 }
 
 if ($Html -notmatch 'data-menu-source="data/menu\.json"') {
@@ -221,23 +221,23 @@ for ($CategoryIndex = 0; $CategoryIndex -lt $Categories.Count; $CategoryIndex++)
   }
 }
 
-if ($ProductCount -ne 105) {
-  Add-ValidationError "Expected 105 products in source data, found $ProductCount."
+if ($ProductCount -ne 113) {
+  Add-ValidationError "Expected 113 products in source data, found $ProductCount."
 }
 
-if ($PriceCount -ne 105) {
-  Add-ValidationError "Expected 105 price slots in source data, found $PriceCount."
+if ($PriceCount -ne 113) {
+  Add-ValidationError "Expected 113 price slots in source data, found $PriceCount."
 }
 
 $NavMatches = [regex]::Matches($Html, '<a href="#([^"]+)"><img src="([^"]+)"[^>]*><span class="nav-label">([\s\S]*?)</span></a>')
 $SectionMatches = [regex]::Matches($Html, '<article class="menu-section" id="([^"]+)">([\s\S]*?)</article>')
 
-if ($NavMatches.Count -ne 13) {
-  Add-ValidationError "Expected 13 fallback category navigation links in static index.html, found $($NavMatches.Count)."
+if ($NavMatches.Count -ne 14) {
+  Add-ValidationError "Expected 14 fallback category navigation links in static index.html, found $($NavMatches.Count)."
 }
 
-if ($SectionMatches.Count -ne 13) {
-  Add-ValidationError "Expected 13 fallback menu sections in static index.html, found $($SectionMatches.Count)."
+if ($SectionMatches.Count -ne 14) {
+  Add-ValidationError "Expected 14 fallback menu sections in static index.html, found $($SectionMatches.Count)."
 }
 
 for ($CategoryIndex = 0; $CategoryIndex -lt $Categories.Count; $CategoryIndex++) {
@@ -317,4 +317,4 @@ if ($Errors.Count -gt 0) {
   exit 1
 }
 
-Write-Host "Source/app split validation passed: source data/assets, app deploy copies, fallback HTML, 13 categories, 105 products, 105 prices."
+Write-Host "Source/app split validation passed: source data/assets, app deploy copies, fallback HTML, 14 categories, 113 products, 113 prices."

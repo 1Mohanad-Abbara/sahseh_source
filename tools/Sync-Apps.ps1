@@ -17,8 +17,8 @@ foreach ($Category in @($Menu.categories)) {
   $ProductCount += @($Category.products).Count
 }
 
-if ($CategoryCount -ne 13 -or $ProductCount -ne 105) {
-  throw "Source menu data has $CategoryCount categories and $ProductCount products; expected 13 categories and 105 products."
+if ($CategoryCount -ne 14 -or $ProductCount -ne 113) {
+  throw "Source menu data has $CategoryCount categories and $ProductCount products; expected 14 categories and 113 products."
 }
 
 function Copy-RequiredFile {
